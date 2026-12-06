@@ -40,6 +40,45 @@
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 
+    <!-- Texto explicativo -->
+    <TextView
+        android:id="@+id/tvExplicacion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/conv_explicacion"
+        android:layout_marginVertical="16dp"
+        android:layout_marginHorizontal="16dp"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cabeceraConversor"/>
+
+    <!-- Tipo de cambio -->
+    <TextView
+        android:id="@+id/tvCambio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/conv_cambio"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvExplicacion" />
+
+    <EditText
+        android:id="@+id/etCambio"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="16dp"
+        android:hint="@string/conv_hint_cantidad"
+        android:inputType="numberDecimal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvCambio" />
+
     <!-- Dólares -->
     <TextView
         android:id="@+id/tvDolares"
@@ -51,7 +90,7 @@
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cabeceraConversor" />
+        app:layout_constraintTop_toBottomOf="@id/etCambio" />
 
     <EditText
         android:id="@+id/etDolares"
@@ -92,70 +131,5 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvEuros" />
 
-    <!-- Dirección de la conversión -->
-    <RadioGroup
-        android:id="@+id/rgConversor"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:orientation="vertical"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etEuros">
-
-        <RadioButton
-            android:id="@+id/rbDolaresAEuros"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:checked="true"
-            android:text="@string/conv_rb_dolares_euros" />
-
-        <RadioButton
-            android:id="@+id/rbEurosADolares"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/conv_rb_euros_dolares" />
-
-    </RadioGroup>
-
-    <!-- Tipo de cambio -->
-    <TextView
-        android:id="@+id/tvCambio"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:text="@string/conv_cambio"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/rgConversor" />
-
-    <EditText
-        android:id="@+id/etCambio"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="4dp"
-        android:layout_marginEnd="16dp"
-        android:hint="@string/conv_hint_cantidad"
-        android:inputType="numberDecimal"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvCambio" />
-
-    <!-- Botón -->
-    <Button
-        android:id="@+id/btnConvertir"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:backgroundTint="@color/btnConversor"
-        android:minWidth="240dp"
-        android:text="@string/conv_btn_convertir"
-        android:textColor="@color/black"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etCambio" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
