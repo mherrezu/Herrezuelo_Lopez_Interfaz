@@ -2,4 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="fondo_menu">#e9ecef</color>
+    <color name="toolBar">#1d3557</color>
+    <color name="btnConversor">#fe4a49</color>
+    <color name="btnWebs">#fed766</color>
+    <color name="btnWebsFragments">#009fb7</color>
 </resources>

@@ -5,5 +5,6 @@
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
+    <!-- Tema de la aplicación (con ActionBar): lo usan los ejercicios -->
     <style name="Theme.Herrezuelo_Lopez_Interfaz" parent="Base.Theme.Herrezuelo_Lopez_Interfaz" />
 </resources>

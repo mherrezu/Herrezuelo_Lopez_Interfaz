@@ -11,16 +11,35 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Herrezuelo_Lopez_Interfaz">
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".Ejercicio1.ConversorActivity"
+            android:exported="false"
+            android:label="@string/activity_conversor_label"
+             />
+
+        <activity
+            android:name=".Ejercicio2.WebSitesActivity"
+            android:exported="false"
+            android:label="@string/activity_webs_label"
+             />
+
+        <activity
+            android:name=".Ejercicio3.WebsFragmentsActivity"
+            android:exported="false"
+            android:label="@string/activity_detailsFragments_label"
+             />
     </application>
 
 </manifest>

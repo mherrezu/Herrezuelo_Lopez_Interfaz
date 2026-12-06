@@ -1,3 +1,20 @@
 <resources>
     <string name="app_name">Herrezuelo_Lopez_Interfaz</string>
+    <string name="mainTitleMenu">Tarea 2 - Interfaz de usuario</string>
+    <string name="autora">Autora: María Herrezuelo</string>
+
+    // Títulos de activities
+    <string name="activity_conversor_label">Conversor de monedas</string>
+    <string name="activity_webs_label">Webs Android</string>
+    <string name="activity_detailsFragments_label">Webs con fragments</string>
+
+    // PÁGINA PRINCIPAL (activity_main.xml)
+    // Botones
+    <string name="txtBtonConversor">Conversor de moneda</string>
+    <string name="txtBtonWebs">Webs Android</string>
+    <string name="txtBtonWebsFragments">Webs con Fragments</string>
+
+    // Imagen
+    <string name="android_icon_description">Icono Android</string>
+
 </resources>
