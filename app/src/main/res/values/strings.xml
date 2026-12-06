@@ -17,4 +17,24 @@
     // Imagen
     <string name="android_icon_description">Icono Android</string>
 
+
+    // PÁGINA CONVERSOR DE MONEDAS (activity_conversor.xml)
+    <string name="conv_lab_dolares">Dólares ($)</string>"
+    <string name="conv_lab_euros">Euros (€)</string>"
+    <string name="conv_hint_cantidad">0.00</string>
+    <string name="conv_rb_dolares_euros">Dólares a Euros</string>
+    <string name="conv_rb_euros_dolares">Euros a Dólares</string>
+    <string name="conv_cambio">Introduce a cuánto está el cambio:</string>
+    <string name="conv_btn_convertir">Convertir</string>
+    <string name="conv_error_vacio">Debe introducir una cantidad</string>
+    <string name="conv_error_numero">Debe introducir un número válido</string>
+    <string name="conv_error_cambio">Cambio debe ser mayor que 0</string>
+    
+
+    
+
+
+
+
+
 </resources>

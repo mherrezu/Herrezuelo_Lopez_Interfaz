@@ -13,7 +13,6 @@ import com.example.herrezuelo_lopez_interfaz.Ejercicio3.WebsFragmentsActivity
 import com.example.herrezuelo_lopez_interfaz.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
-    // 
     private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
