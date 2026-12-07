@@ -29,9 +29,30 @@
     <string name="conv_error_cambio">Cambio debe ser mayor que 0</string>
     <string name="conv_explicacion">La conversión se realiza automáticamente. \nIntroduce la moneda a cambiar y el cambio.</string>
     
+    // PÁGINA WEBS (activity_webs.xml) o recursos
+    <string name="web_foto_descripcion">Logo de la web</string>
+    <string name="web_btn_anadir">Añadir web</string>"
+    // Aviso de detalle
+    <string name="web_detalle_mensaje">· Descripción: %1$s\n· Contacto: %2$s</string>
+    <string name="web_cerrar">Cerrar</string>
 
-    
+    // Textos para borrar
+    // %1$s y %2$s son huecos que se rellenan desde el código con getString(R.string.xxx, valor1, valor2)
+    <string name="web_eliminada">«%1$s» eliminada</string>
+    <string name="web_deshacer">Deshacer</string>
 
+    // Textos para añadir una nueva web
+    <string name="web_nueva_titulo">Nueva web</string>
+    <string name="web_nueva_anadir">Añadir</string>
+    <string name="web_nueva_cancelar">Cancelar</string>
+    <string name="web_hint_nombre">Nombre</string>
+    <string name="web_hint_url">Enlace (https://…)</string>
+    <string name="web_hint_descripcion">Descripción</string>
+    <string name="web_hint_contacto">Email de contacto</string>
+    <string name="web_error_obligatorio">Campo obligatorio</string>
+    <string name="web_anadida">«%1$s» añadida</string>
+    <string name="web_descripcion_defecto">Sin descripción</string>
+    <string name="web_contacto_defecto">Sin contacto</string>
 
 
 

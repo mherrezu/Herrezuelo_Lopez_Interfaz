@@ -23,7 +23,11 @@ com.example.herrezuelo_lopez_interfaz
 ├── Ejercicio1
 │   └── ConversorActivity     -> conversor de moneda
 ├── Ejercicio2
-│   └── WebSitesActivity      -> lista de webs (RecyclerView)   [pendiente]
+│   ├── WebSite.kt            -> modelo de datos (data class)
+│   ├── DatosWebs.kt          -> lista de webs (object)
+│   ├── WebSitesActivity.kt   -> pantalla con la lista
+│   ├── WebAdapter.kt         -> adaptador del RecyclerView
+│   └── WebViewHolder.kt      -> ViewHolder de cada tarjeta
 └── Ejercicio3
     └── WebsFragmentsActivity -> webs con fragments            [pendiente]
 ```
@@ -162,7 +166,95 @@ No se usa `requestFocus()` para no mover el cursor mientras el usuario escribe e
 
 ## 🌐 Ejercicio 2 · Webs Android
 
-*⏳ Pendiente*
+Listado de recursos para aprender a programar en Android. Se muestran en un **RecyclerView** con tarjetas (**CardView**). Se puede ver el detalle de cada web, borrarlas deslizando y añadir nuevas.
+
+|                        📋 Lista de webs                        |                         💬 Diálogo con los detalles al pulsar                         |                        🗑️ Borrar deslizando                         |
+|:--------------------------------------------------------------:|:------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
+| <img src="capturas/lista.png" alt="Lista de webs" width="220"> | <img src="capturas/dialog_info_item.png" alt="Diálogo con los detalles" width="220"> | <img src="capturas/borrar_item.png" alt="Web eliminada" width="220"> |
+
+|                              ➕ Formulario de nueva web                               |                                ✅ Web añadida                                |
+|:------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------:|
+| <img src="capturas/formulario.png" alt="Formulario para añadir una web" width="220"> | <img src="capturas/anadida.png" alt="Lista con la web añadida" width="220"> |
+
+### 🧱 Cómo encajan las piezas
+
+```
+DatosWebs (lista de webs) ──► WebAdapter ──► RecyclerView (activity_sitios_web.xml)
+                                 │
+                                 ├─ WebViewHolder: una tarjeta (item_web.xml)
+                                 └─ lambda (WebSite) -> Unit ──► WebSitesActivity muestra el aviso
+```
+
+| Fichero | Para qué sirve |
+|---|---|
+| `WebSite.kt` | `data class` con los datos de una web: nombre, url, descripción, contacto y foto (id del drawable). |
+| `DatosWebs.kt` | `object` con la lista inicial de webs (`MutableList`, para poder borrar y añadir). Al ser un `object` hay una única lista en toda la app, que se reutiliza en el ejercicio 3. |
+| `item_web.xml` | Diseño de **una** tarjeta: `MaterialCardView` con esquinas redondeadas y sombra; dentro, un `ConstraintLayout` con el logo a la izquierda y el nombre y el enlace a la derecha. |
+| `WebViewHolder.kt` | Una tarjeta concreta: guarda sus vistas y sabe rellenarse con los datos de una web. |
+| `WebAdapter.kt` | Conecta la lista de webs con el RecyclerView. |
+| `WebSitesActivity.kt` | Monta la pantalla: lista, clic, borrado y alta de webs. |
+| `dialog_crear_web.xml` | Formulario para añadir una web nueva. |
+
+### 🃏 La tarjeta (CardView)
+- Se usa `MaterialCardView` (CardView de Material) con `cardCornerRadius="12dp"` y `cardElevation="4dp"`.
+- La altura de la tarjeta es `wrap_content`. Con `match_parent`, cada tarjeta ocuparía la pantalla entera.
+- El nombre y el enlace forman una **cadena vertical** (`chainStyle="packed"`) para quedar centrados junto al logo.
+- El enlace usa `maxLines="1"` y `ellipsize="end"`: si es muy largo, termina en «…».
+- Con `tools:text` y `tools:src` se previsualiza la tarjeta con datos en el editor, sin ejecutar.
+
+### 📦 Patrón ViewHolder
+`WebViewHolder` recibe el **binding** de la tarjeta (`ItemWebBinding`), que ya contiene las referencias a sus vistas (`ivFoto`, `tvNombre`, `tvUrl`). Así:
+- las vistas se localizan **una sola vez**, al crear la tarjeta;
+- su método `bind(web, clicarTarjeta)` solo copia los datos de la web en esas vistas.
+
+Cuando se hace scroll, el RecyclerView **recicla** las tarjetas que salen de la pantalla: no crea nuevas, solo vuelve a llamar a `bind` con otros datos. Por eso el ViewHolder no debe buscar vistas en cada `bind`.
+
+### 🔌 Adapter y RecyclerView
+El RecyclerView le pide al `WebAdapter` tres cosas:
+
+| Método | Qué hace |
+|---|---|
+| `getItemCount()` | Devuelve cuántas webs hay. |
+| `onCreateViewHolder()` | Infla `item_web.xml` con su binding y crea un `WebViewHolder`. Solo se llama unas pocas veces. |
+| `onBindViewHolder()` | Coge la web de la posición indicada y llama a `holder.bind(...)`. Se llama cada vez que una tarjeta aparece o se recicla. |
+
+En la Activity se asigna al RecyclerView un `LinearLayoutManager` (lista vertical) y el adaptador.
+
+### 👆 Pulsar una web (usando lambdas)
+En lugar de declarar una interfaz, el adaptador recibe una **función** de tipo `(WebSite) -> Unit`: «recibe una web y no devuelve nada».
+
+1. La Activity crea el adaptador pasándole una **lambda**: `{ web -> mostrarDetalles(web) }`.
+2. El adaptador pasa esa función a cada tarjeta en `onBindViewHolder`.
+3. Cada tarjeta, al pulsarla (`binding.root.setOnClickListener`), ejecuta la función con **su** web.
+4. La Activity muestra un **AlertDialog** con el nombre como título y la descripción y el contacto como mensaje.
+
+La tarjeta no sabe qué ocurre al pulsarla: solo ejecuta lo que le han pasado. Así el adaptador y el ViewHolder son reutilizables.
+
+### 🗑️ Borrar deslizando a la derecha
+Se usa la clase **`ItemTouchHelper`** de Android, que detecta gestos sobre las tarjetas de un RecyclerView:
+
+- Se crea un `ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.RIGHT)`: 0 direcciones para arrastrar y solo la **derecha** para deslizar.
+- `onMove()` devuelve `false`, porque no se permite reordenar.
+- `onSwiped()` obtiene la posición de la tarjeta (`bindingAdapterPosition`) y llama a `adapter.eliminar(posicion)`.
+- Se engancha a la lista con `attachToRecyclerView(binding.rvWebs)`.
+- Después se muestra un **Snackbar** con el nombre de la web eliminada. Con `setAnchorView(binding.fabAnadir)` aparece encima del botón «+», sin taparlo.
+
+### ➕ Añadir una web
+1. El botón flotante «+» (`FloatingActionButton`) abre un **AlertDialog personalizado**: con `setView()` se le mete el layout `dialog_crear_web.xml`, con cuatro campos.
+2. Cada campo tiene su `inputType` (`textUri` para el enlace, `textEmailAddress` para el contacto…).
+3. **Validación**: el nombre y el enlace son obligatorios. Si faltan, se marca el error en el campo y el diálogo **no se cierra**, para no perder lo escrito. Para conseguirlo, el botón «Añadir» se crea sin acción y se le asigna después, en `setOnShowListener`; así se decide cuándo llamar a `dismiss()`.
+4. Si el enlace no empieza por `http`, se le añade `https://`.
+5. Los campos opcionales vacíos reciben un texto por defecto, y la web nueva usa un **logo por defecto**.
+6. `adapter.anadir(web)` la añade al final, se hace scroll hasta ella y se avisa con un Snackbar.
+
+### 🔔 Avisar al RecyclerView de los cambios
+Cada vez que cambia la lista hay que avisar al RecyclerView de qué ha cambiado; si no, no se actualiza o la app se cierra. Por eso el adaptador tiene métodos que hacen las dos cosas juntas:
+
+| Método del adaptador | Cambia la lista | Avisa al RecyclerView |
+|---|---|---|
+| `eliminar(posicion)` | `removeAt(posicion)` | `notifyItemRemoved(posicion)` |
+| `anadir(web)` | `add(web)` | `notifyItemInserted(ultimaPosicion)` |
+
 
 ## 🧩 Ejercicio 3 · Webs con fragments
 

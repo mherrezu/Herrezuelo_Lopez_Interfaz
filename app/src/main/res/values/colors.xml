@@ -7,4 +7,6 @@
     <color name="btnConversor">#fe4a49</color>
     <color name="btnWebs">#fed766</color>
     <color name="btnWebsFragments">#009fb7</color>
+    <color name="enlace">#fea42d</color>
+    <color name="bg_item_web">#fef2c7</color>
 </resources>

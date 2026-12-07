@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Formulario que se muestra DENTRO del diálogo "Nueva web" -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="8dp">
+
+    <!-- Nombre (obligatorio).
+    capWords: pone en mayúscula la primera letra de cada palabra -->
+    <EditText
+        android:id="@+id/etNombre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/web_hint_nombre"
+        android:inputType="textCapWords" />
+
+    <!-- Enlace (obligatorio) -->
+    <EditText
+        android:id="@+id/etUrl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/web_hint_url"
+        android:inputType="textUri" />
+
+    <!-- Descripción (opcional). Varias líneas, como máximo 3 visibles -->
+    <EditText
+        android:id="@+id/etDescripcion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/web_hint_descripcion"
+        android:inputType="textMultiLine|textCapSentences"
+        android:maxLines="3" />
+
+    <!-- Contacto (opcional). textEmailAddress: teclado con "@" a mano -->
+    <EditText
+        android:id="@+id/etContacto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/web_hint_contacto"
+        android:inputType="textEmailAddress" />
+
+</LinearLayout>
