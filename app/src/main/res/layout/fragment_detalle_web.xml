@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Diseño del FRAGMENT 2: todos los datos de la web seleccionada.
+    ScrollView: si el contenido no cabe, se puede desplazar
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <!-- ScrollView solo admite UN hijo: este LinearLayout lo contiene todo -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- ESTADO 1: mensaje cuando aún no se ha elegido ninguna web -->
+        <TextView
+            android:id="@+id/tvSinSeleccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
+            android:text="@string/frag_sin_seleccion"
+            android:textSize="16sp" />
+
+        <!-- ESTADO 2: los datos de la web. Empieza oculto (gone). -->
+        <LinearLayout
+            android:id="@+id/layoutContenido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <!-- Logo grande, centrado -->
+            <ImageView
+                android:id="@+id/ivDetalleFoto"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="center_horizontal"
+                android:contentDescription="@string/frag_logo_descripcion"
+                android:scaleType="fitCenter"
+                tools:src="@drawable/logo_android_developers" />
+
+            <!-- Nombre -->
+            <TextView
+                android:id="@+id/tvDetalleNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                tools:text="Android Developers" />
+
+            <!-- Enlace -->
+            <TextView
+                android:id="@+id/tvDetalleUrl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textColor="@color/enlace"
+                android:textSize="14sp"
+                tools:text="https://developer.android.com" />
+
+            <!-- Descripción: etiqueta + texto -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/frag_descripcion"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDetalleDescripcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="15sp"
+                tools:text="Web oficial de Google para desarrolladores Android." />
+
+            <!-- Contacto: etiqueta + texto -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/frag_contacto"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDetalleContacto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="15sp"
+                tools:text="contacto@example.com" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

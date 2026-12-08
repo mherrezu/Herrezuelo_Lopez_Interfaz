@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    EL TABLÓN: cabecera + dos huecos para los fragments.
+    En vertical: lista arriba (2 partes del espacio) y detalle abajo (3 partes).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_menu"
+    android:orientation="vertical"
+    tools:context=".Ejercicio3.WebsFragmentsActivity">
+
+    <!-- Cabecera, igual que en el resto de pantallas -->
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:id="@+id/cabeceraFragments"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/btnWebsFragments"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="10dp">
+
+        <ImageView
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="@string/android_icon_description"
+            android:src="@drawable/android_icon" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-black"
+            android:text="@string/activity_detailsFragments_label"
+            android:textColor="@color/black"
+            android:textSize="20sp" />
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+    <!-- FRAGMENT 1: el fragment con la lista.
+         layout_height="0dp" + layout_weight="2": ocupa 2 de cada 5 partes del espacio -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/contenedorLista"
+        android:name="com.example.herrezuelo_lopez_interfaz.Ejercicio3.ListaWebsFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2"
+        tools:layout="@layout/fragment_lista_webs" />
+
+    <!-- Línea separadora entre los dos fragments -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divisor" />
+
+    <!-- FRAGMENT 2: el fragment con el detalle. Ocupa 3 de cada 5 partes. -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/contenedorDetalle"
+        android:name="com.example.herrezuelo_lopez_interfaz.Ejercicio3.DetalleWebFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="3"
+        tools:layout="@layout/fragment_detalle_web" />
+
+</LinearLayout>

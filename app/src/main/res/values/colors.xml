@@ -9,4 +9,6 @@
     <color name="btnWebsFragments">#009fb7</color>
     <color name="enlace">#fea42d</color>
     <color name="bg_item_web">#fef2c7</color>
+    <color name="seleccion">#18e8f8</color>
+    <color name="divisor">#10677a</color>
 </resources>

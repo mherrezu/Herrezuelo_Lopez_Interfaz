@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Una FILA de la lista: logo pequeño + nombre de la web -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="12dp">
+
+    <ImageView
+        android:id="@+id/ivLogoLista"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:contentDescription="@string/web_foto_descripcion"
+        android:scaleType="fitCenter"
+        tools:src="@drawable/logo_android_developers" />
+
+    <TextView
+        android:id="@+id/tvNombreLista"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:textSize="16sp"
+        tools:text="Android Developers" />
+
+</LinearLayout>

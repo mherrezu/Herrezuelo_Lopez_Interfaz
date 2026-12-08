@@ -168,13 +168,13 @@ No se usa `requestFocus()` para no mover el cursor mientras el usuario escribe e
 
 Listado de recursos para aprender a programar en Android. Se muestran en un **RecyclerView** con tarjetas (**CardView**). Se puede ver el detalle de cada web, borrarlas deslizando y añadir nuevas.
 
-|                        📋 Lista de webs                        |                         💬 Diálogo con los detalles al pulsar                         |                        🗑️ Borrar deslizando                         |
-|:--------------------------------------------------------------:|:------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| <img src="capturas/lista.png" alt="Lista de webs" width="220"> | <img src="capturas/dialog_info_item.png" alt="Diálogo con los detalles" width="220"> | <img src="capturas/borrar_item.png" alt="Web eliminada" width="220"> |
+|                          📋 Lista de webs                           |                         💬 Diálogo con los detalles al pulsar                         |                        🗑️ Borrar deslizando                         |
+|:-------------------------------------------------------------------:|:-------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
+| <img src="capturas/lista_items.png" alt="Lista de webs" width="220"> | <img src="capturas/dialogo_info_item.png" alt="Diálogo con los detalles" width="220"> | <img src="capturas/borrado_item.png" alt="Web eliminada" width="220"> |
 
-|                              ➕ Formulario de nueva web                               |                                ✅ Web añadida                                |
-|:------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------:|
-| <img src="capturas/formulario.png" alt="Formulario para añadir una web" width="220"> | <img src="capturas/anadida.png" alt="Lista con la web añadida" width="220"> |
+|                                    ➕ Formulario de nueva web                                    |                                   ✅ Web añadida                                   |
+|:-----------------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------:|
+| <img src="capturas/formulario_crear_item.png" alt="Formulario para añadir una web" width="220"> | <img src="capturas/lista_anadida.png" alt="Lista con la web añadida" width="220"> |
 
 ### 🧱 Cómo encajan las piezas
 
@@ -258,4 +258,88 @@ Cada vez que cambia la lista hay que avisar al RecyclerView de qué ha cambiado;
 
 ## 🧩 Ejercicio 3 · Webs con fragments
 
-*⏳ Pendiente*
+Una única actividad que contiene **dos fragments**:
+- arriba, una **lista con los nombres** de las webs (RecyclerView);
+- abajo, el **detalle** con todos los datos de la web elegida: nombre, enlace, descripción, contacto y foto.
+
+Al pulsar una web de la lista, el fragment de detalle se actualiza: los dos fragments están **sincronizados**.
+
+|                             🟢 Al abrir (sin selección)                              |                                     🔵 Con una web seleccionada                                     |
+|:------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------:|
+| <img src="capturas/ej3_menu_inicio.png" alt="Ejercicio 3 sin selección" width="250"> | <img src="capturas/ej3_mostrar_detalle.png" alt="Ejercicio 3 con una web seleccionada" width="250"> |
+
+### 💡 ¿Qué es un fragment?
+Un **fragment** es un **trozo de pantalla** con su propio diseño (XML), su propio código (`.kt`) y su propio ciclo de vida, que vive **dentro de una Activity**. Una misma Activity puede contener varios, y un mismo fragment se puede reutilizar en otras pantallas (por ejemplo, colocar los dos uno al lado del otro en una tablet sin tocar su código).
+
+En este ejercicio:
+- 📌 **`WebsFragmentsActivity`**: el contenedor. Sujeta los dos fragments y hace de **intermediaria** entre ellos.
+- 📋 **`ListaWebsFragment`**: muestra la lista de nombres y avisa cuando se elige uno.
+- 📄 **`DetalleWebFragment`**: muestra los datos de la web que le indiquen.
+
+### 🗂️ Ficheros
+
+| Fichero | Para qué sirve |
+|---|---|
+| `activity_webs_fragments.xml` | Diseño de la actividad: la cabecera y **dos huecos** (`FragmentContainerView`) para los fragments. |
+| `fragment_lista_webs.xml` | Diseño del fragment 1: un RecyclerView. |
+| `item_nombre_web.xml` | Diseño de una fila de la lista: logo pequeño + nombre. |
+| `fragment_detalle_web.xml` | Diseño del fragment 2: un mensaje inicial y un bloque con todos los datos de la web. |
+| `WebsFragmentsActivity.kt` | Carga el diseño y pasa la web elegida de la lista al detalle. |
+| `ListaWebsFragment.kt` | Monta la lista y avisa a la actividad cuando se elige una web. |
+| `DetalleWebFragment.kt` | Rellena sus vistas con los datos de la web que recibe. |
+| `NombreWebAdapter.kt` | Adaptador de la lista de nombres. Recuerda qué fila está seleccionada. |
+| `NombreWebViewHolder.kt` | Una fila de la lista (patrón ViewHolder). |
+
+Se **reutilizan** del ejercicio 2 la clase `WebSite` y la lista `DatosWebs`, así que los dos ejercicios muestran las mismas webs.
+
+### 🖼️ Cómo se colocan los fragments
+- En `activity_webs_fragments.xml` hay dos **`FragmentContainerView`**. Su atributo `android:name` indica el fragment que se crea dentro, con el **nombre completo de la clase**. Son **fragments estáticos**: se crean automáticamente al cargar el layout y siempre son los mismos.
+- La raíz es un `LinearLayout` vertical. Los dos huecos tienen `layout_height="0dp"` y `layout_weight` **2** (lista) y **3** (detalle): la lista ocupa 2/5 del espacio y el detalle, 3/5.
+- Entre ambos hay una línea separadora (un `View` de 1dp de alto).
+
+### 🔗 Sincronizar los fragments (comunicación a través de la Activity)
+Los fragments **no se comunican entre ellos directamente**: la lista avisa a la actividad, y la actividad le pasa la web al detalle. Para ello se usa una **interfaz**:
+
+1. **`ListaWebsFragment` declara la interfaz `OnWebSeleccionadaListener`**, con una única función: `onWebSeleccionada(web: WebSite)`. Es la función a la que el fragment llamará cada vez que se elija una web.
+2. **`WebsFragmentsActivity` implementa esa interfaz** (`class WebsFragmentsActivity : AppCompatActivity(), ListaWebsFragment.OnWebSeleccionadaListener`) y escribe el código de `onWebSeleccionada(web)`. Es decir, la actividad define qué ocurre cuando se elige una web.
+3. **En `onAttach(context)`** (el momento en que el fragment se une a la actividad), el fragment convierte el `context`, que es la actividad, al tipo de la interfaz con `context as? OnWebSeleccionadaListener`, y lo guarda en la variable `listener`. Si la actividad no implementa la interfaz, la conversión da `null` y se lanza una `ClassCastException` con un mensaje que indica el problema.
+4. **Al pulsar una web**, la lambda del adaptador llama a `listener?.onWebSeleccionada(web)`. Como `listener` es la actividad, se ejecuta su función `onWebSeleccionada`.
+5. **La actividad obtiene el fragment de detalle** a través del gestor de fragments, buscándolo por el id de su contenedor: `supportFragmentManager.findFragmentById(R.id.contenedorDetalle) as DetalleWebFragment`. Después llama a su función pública **`mostrarWeb(web)`**, que rellena las vistas con los datos de la web.
+6. **En `onDetach()`** (cuando el fragment se separa de la actividad), se pone `listener = null` para no guardar una referencia a una actividad que ya no existe.
+
+```
+👆 Pulsar "Roadmap.sh" en la lista
+   └─► NombreWebAdapter: resalta la fila y ejecuta su lambda con la web
+          └─► ListaWebsFragment: listener.onWebSeleccionada(web)
+                 └─► WebsFragmentsActivity (implementa la interfaz)
+                        └─► busca DetalleWebFragment → detalle.mostrarWeb(web)
+                               └─► 📄 el detalle muestra los datos de Roadmap.sh ✅
+```
+
+Ventaja: cada fragment es independiente. La lista no sabe que existe un detalle (solo avisa a «quien la contenga»), y el detalle no sabe de dónde viene la web. Así se podrían reutilizar por separado.
+
+### 📋 La lista de nombres (fragment 1)
+Funciona igual que el RecyclerView del ejercicio 2 (Adapter + ViewHolder + lambda), con una novedad: **la fila seleccionada se resalta** con otro color de fondo.
+
+- El adaptador guarda la posición elegida en `posicionSeleccionada`, que empieza en `NO_POSITION`, es decir, ninguna.
+- Al pulsar una fila:
+  1. se actualiza `posicionSeleccionada`;
+  2. con **`notifyItemChanged()`** se repintan la fila anterior (sin color) y la nueva (resaltada);
+  3. se ejecuta la lambda `(WebSite) -> Unit` que le pasó el fragment, con la web elegida.
+- En `onBindViewHolder`, cada fila recibe si está seleccionada o no, y el ViewHolder pinta su fondo con el color `seleccion` o transparente.
+
+### 📄 El detalle (fragment 2)
+- Su diseño tiene dos estados, que se alternan con `visibility` (`VISIBLE` / `GONE`):
+  - **sin selección**: solo el mensaje «Selecciona una web de la lista…»;
+  - **con una web**: el bloque con logo, nombre, enlace, descripción y contacto.
+- Tiene una función **pública**, `mostrarWeb(web)`, que oculta el mensaje, muestra el bloque y rellena los datos. Es la que llama la actividad.
+- Todo va dentro de un `ScrollView`, por si el contenido no cabe en pantalla.
+
+### 🧷 View Binding en los fragments
+En los fragments, View Binding se usa de forma algo distinta que en una Activity, porque **un fragment puede seguir existiendo aunque su vista se haya destruido**:
+
+- El layout se pasa directamente al constructor, `Fragment(R.layout.fragment_xxx)`, y el fragment lo infla solo.
+- En `onViewCreated()` se conecta el binding con `XxxBinding.bind(view)`.
+- Se guarda en una variable que puede ser null (`_binding`), con un atajo (`binding`) para usarla cómodamente.
+- En `onDestroyView()` se pone `_binding = null`, para no mantener en memoria vistas que ya no existen.
+- En `onDestroy()` se elimina el binding.

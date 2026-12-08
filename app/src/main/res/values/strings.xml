@@ -54,7 +54,11 @@
     <string name="web_descripcion_defecto">Sin descripción</string>
     <string name="web_contacto_defecto">Sin contacto</string>
 
-
+    // Ejercicio 3: fragments
+    <string name="frag_sin_seleccion">Selecciona una web de la lista para ver todos sus datos</string>
+    <string name="frag_descripcion">Descripción</string>
+    <string name="frag_contacto">Contacto</string>
+    <string name="frag_logo_descripcion">Logo de la web seleccionada</string>
 
 
 </resources>
